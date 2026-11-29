@@ -231,13 +231,15 @@ int cps(void)
 
   cprintf("name \t pid \t state \t \t ppid \t size \n");
 
-  for(p = ptable.proc; p < &ptable.proc[NPROC];p++){
+  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+    int ppid = p->parent->pid;
+    
     if (p->state == SLEEPING)
-      cprintf("%s \t %d \t SLEEPING \t %d \t %d \n ",p->name, p->pid,p->parent , p->sz);
+      cprintf("%s \t %d \t SLEEPING \t %d \t %d \n ", p->name, p->pid, ppid, p->sz);
     else if (p->state == RUNNING)
-      cprintf("%s \t %d \t RUNNING  %d \t %d \n ",p->name, p->pid,p->parent , p->sz);
+      cprintf("%s \t %d \t RUNNING \t %d \t %d \n ",p->name, p->pid, ppid, p->sz);
     else if (p->state == RUNNABLE)
-      cprintf("%s \t %d \t RUNNING  %d \t %d \n ",p->name, p->pid,p->parent , p->sz);
+      cprintf("%s \t %d \t RUNNING \t %d \t %d \n ",p->name, p->pid, ppid, p->sz);
   }
   
   release(&ptable.lock);
